@@ -41,11 +41,11 @@ class Skills extends StatelessWidget {
   List<Map<String, dynamic>> getSkills() => [
         {
           'title': 'Flutter & Dart',
-          'persentage': 80,
+          'persentage': 90,
         },
         {
           'title': 'Firebase',
-          'persentage': 70,
+          'persentage': 80,
         },
         {
           'title': 'Hive & SQLite',
@@ -61,7 +61,7 @@ class Skills extends StatelessWidget {
         },
         {
           'title': 'Payment Gateways',
-          'persentage': 40,
+          'persentage': 60,
         },
       ];
 }

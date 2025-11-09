@@ -87,11 +87,13 @@ class _NewProjectWidgetState extends State<NewProjectWidget> {
         ),
         const SizedBox(height: 10),
         Text(
+          maxLines: 1,
           widget.project['title'],
           style: AppTextStyles.bold18(context, color: AppColors.kPrimaryYellow),
         ),
         const SizedBox(height: 5),
         Text(
+          maxLines: 1,
           widget.project['subtitle'],
           style: AppTextStyles.regular16(context, color: Colors.white),
         ),

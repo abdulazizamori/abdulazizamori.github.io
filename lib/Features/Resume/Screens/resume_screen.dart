@@ -45,7 +45,7 @@ class ResumeScreen extends StatelessWidget {
           const SizedBox(height: 20),
           EducationWidget(),
           const SizedBox(height: 20),
-          ExperianceWidget(),
+          ExperienceWidget(),
           const SizedBox(height: 20),
           Skills(),
         ],

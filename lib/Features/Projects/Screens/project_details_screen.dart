@@ -82,6 +82,7 @@ class ProjectDetailsScreen extends StatelessWidget {
                 style: AppTextStyles.bold24(context),
               ),
               SizedBox(height: 10),
+
               SizedBox(
                 height: 200,
                 child: ListView.separated(
@@ -93,8 +94,9 @@ class ProjectDetailsScreen extends StatelessWidget {
                         ),
                     itemBuilder: (context, index) {
                       return MediaWidget(
-                        video: project['video'],
-                          media: project['featureGraphics'], index: index);
+                          video: project['video'],
+                          media: project['featureGraphics'],
+                          index: index);
                     }),
               ),
               const SizedBox(height: 20),

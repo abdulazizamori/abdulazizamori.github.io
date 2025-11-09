@@ -1,7 +1,7 @@
 List<String> testimonials() => const [
-  "Omar's work was unexpected throughout his Time at ABS.AI. He was perfect in managing the structure of the App logic. "
-  "Also, he was in touch of UI/UX design and correct structure so he can find out if there any miss error design. "
-  "& further, he can work on a fully system without a planed design. "
-  "Indeed, Omar has a great skill of learning, searching and problem solving. "
-  "Also, he is one of the fastest developers at ABS.AI."
-];
+      "Abdulaziz consistently exceeded expectations during his time at ABS.AI. "
+          "He demonstrated exceptional skill in structuring app logic, maintaining clean architecture, and ensuring high performance across all Flutter projects. "
+          "His strong understanding of UI/UX principles allowed him to identify and improve design flaws with precision. "
+          "Abdulaziz is highly self-motivated, quick to learn, and excellent at researching and solving complex problems. "
+          "He is one of the most efficient and reliable Flutter developers at ABS.AI."
+    ];

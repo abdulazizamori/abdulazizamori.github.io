@@ -78,7 +78,7 @@ class ProjectsScreen extends StatelessWidget {
                               verticalGridSpacing:
                                   16, // Vertical space between grid items
                               horizontalGridMargin:
-                                  50, // Horizontal space around the grid
+                                  20, // Horizontal space around the grid
                               verticalGridMargin:
                                   50, // Vertical space around the grid
                               minItemWidth:

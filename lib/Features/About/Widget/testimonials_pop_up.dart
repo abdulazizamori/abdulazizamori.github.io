@@ -74,7 +74,7 @@ class TestimonialsPopUp extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '30 Feb 2025',
+                    '8 Nov 2025',
                     style: AppTextStyles.bold18(context, color: Colors.grey),
                   ),
                   const SizedBox(height: 10),

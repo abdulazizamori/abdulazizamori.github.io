@@ -6,7 +6,7 @@ import 'package:personal_portfolio/Utils/Styles/app_text_styles.dart';
 
 class MediaWidget extends StatefulWidget {
   const MediaWidget({
-    super.key, // ignore: unused_element
+    super.key,
     required this.media,
     required this.index,
     required this.video,
@@ -21,163 +21,164 @@ class MediaWidget extends StatefulWidget {
 }
 
 class _MediaWidgetState extends State<MediaWidget> {
-  PageController pageController = PageController();
-  late final player = Player();
-  // Create a [VideoController] to handle video output from [Player].
+  late final PageController pageController;
+  late final Player player;
   late final VideoController _controller;
-
-  Playable media = Media('');
+  late Playable media;
 
   @override
-  initState() {
-    pageController = PageController(initialPage: widget.index);
-    media = (Media(widget.video));
-
-    // https://drive.google.com/file/d/1ojoRvrJj_34DD_tIHWLXLGFw-PK5aeBV/view?usp=drive_link
-
-    _controller = VideoController(
-      player,
-    );
-
+  void initState() {
     super.initState();
+    pageController = PageController(initialPage: widget.index);
+    player = Player();
+
+    // Only create media if video path is not empty
+    media = widget.video.isNotEmpty ? Media(widget.video) : Media('');
+
+    _controller = VideoController(player);
   }
 
   @override
   void dispose() {
     pageController.dispose();
-
     player.dispose();
     super.dispose();
   }
 
+  void _openMedia() {
+    try {
+      if (widget.video.isNotEmpty) {
+        final videoMedia = Media(widget.video);
+        player.open(videoMedia, play: true);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No video available to play')),
+        );
+      }
+    } catch (e, st) {
+      debugPrint('Error opening media: $e\n$st');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to play video')),
+      );
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => InkWell(
-        onTap: () {
-          try {
-            player.open(media, play: true);
-          } catch (e) {
-            debugPrint(e.toString());
-          }
-          showAdaptiveDialog(
-              context: context,
-              builder: (context) => Center(
-                    child: Container(
-                      decoration: BoxDecoration(
-                          color: AppColors.kCardBlack,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.kLightCardBlack)),
-                      width: 600,
-                      height:
-                          MediaQuery.sizeOf(context).width > 600 ? 700 : 400,
-                      padding: EdgeInsets.all(20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Media',
-                            style: AppTextStyles.bold30(context),
-                          ),
-                          const SizedBox(height: 20),
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.kPrimaryYellow,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: IconButton(
-                                    onPressed: () => {
-                                      pageController.previousPage(
-                                          duration:
-                                              const Duration(milliseconds: 500),
-                                          curve: Curves.easeInOut)
-                                    },
-                                    icon: Icon(Icons.arrow_back_ios,
-                                        color: AppColors.kCardBlack),
-                                  ),
-                                ),
-                                SizedBox(width: 15),
-                                Expanded(
-                                  child: PageView(
-                                    controller: pageController,
-                                    children: List.generate(widget.media.length,
-                                        (index) {
-                                      if (index == 0 && widget.video != '') {
-                                        return Video(controller: _controller);
-                                      }
-                                      return ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: Image.asset(widget.media[index],
-                                            fit: BoxFit.contain),
-                                      );
-                                    }),
-                                  ),
-                                ),
-                                SizedBox(width: 15),
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.kPrimaryYellow,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: IconButton(
-                                    onPressed: () => {
-                                      pageController.nextPage(
-                                          duration:
-                                              const Duration(milliseconds: 500),
-                                          curve: Curves.easeInOut)
-                                    },
-                                    icon: Icon(Icons.arrow_forward_ios,
-                                        color: AppColors.kCardBlack),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ));
-        },
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        _openMedia();
+        showDialog(
+          context: context,
+          builder: (context) => Center(
+            child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
+                color: AppColors.kCardBlack,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.kLightCardBlack),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image(
-                    fit: BoxFit.fill,
-                    image: AssetImage(widget.media[widget.index])),
+              width: 600,
+              height: MediaQuery.sizeOf(context).width > 600 ? 700 : 400,
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Media', style: AppTextStyles.bold30(context)),
+                  const SizedBox(height: 20),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildArrowButton(
+                          icon: Icons.arrow_back_ios,
+                          onPressed: () => pageController.previousPage(
+                              duration: const Duration(milliseconds: 500),
+                              curve: Curves.easeInOut),
+                        ),
+                        const SizedBox(width: 15),
+                        Expanded(
+                          child: PageView.builder(
+                            controller: pageController,
+                            itemCount: widget.media.length,
+                            itemBuilder: (context, index) {
+                              if (index == 0 && widget.video.isNotEmpty) {
+                                return Video(controller: _controller);
+                              }
+                              // Safety check for index bounds
+                              if (index < widget.media.length) {
+                                return ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    widget.media[index],
+                                    fit: BoxFit.contain,
+                                  ),
+                                );
+                              }
+                              return const SizedBox.shrink();
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 15),
+                        _buildArrowButton(
+                          icon: Icons.arrow_forward_ios,
+                          onPressed: () => pageController.nextPage(
+                              duration: const Duration(milliseconds: 500),
+                              curve: Curves.easeInOut),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            if (widget.index == 0 && widget.video != '')
-              Center(
-                child: Container(
-                  height: 40,
-                  width: 40,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.kPrimaryYellow,
-                  ),
-                  child: Icon(
-                    Icons.play_arrow,
-                    color: AppColors.kBackgroundBlack,
-                    size: 30,
-                  ),
-                ),
+          ),
+        );
+      },
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              widget.media[widget.index],
+              fit: BoxFit.fill,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  color: Colors.grey,
+                  child: const Center(child: Icon(Icons.error)),
+                );
+              },
+            ),
+          ),
+          if (widget.index == 0 && widget.video.isNotEmpty)
+            Container(
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.kPrimaryYellow,
               ),
-          ],
-        ),
-      );
+              child:
+                  const Icon(Icons.play_arrow, color: Colors.black, size: 30),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildArrowButton(
+      {required IconData icon, required VoidCallback onPressed}) {
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: AppColors.kPrimaryYellow,
+        shape: BoxShape.circle,
+      ),
+      child: IconButton(
+        onPressed: onPressed,
+        icon: Icon(icon, color: AppColors.kCardBlack),
+      ),
+    );
+  }
 }

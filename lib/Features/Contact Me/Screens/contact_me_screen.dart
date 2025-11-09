@@ -124,7 +124,7 @@ class ContactMeScreen extends StatelessWidget {
         '${nameController.text.trim()} Contact through your portfolio';
     String message = messageController.text.trim();
     String url =
-        'mailto:omarsherifmetwaly@gmail.com?subject=$subject&body=$message';
+        'mailto:abdulaziz.amori10@gmail.com?subject=$subject&body=$message';
     if (await canLaunchUrl(Uri.parse(url))) {
       debugPrint('Sending email');
       await launchUrl(Uri.parse(url)).then((value) => value
